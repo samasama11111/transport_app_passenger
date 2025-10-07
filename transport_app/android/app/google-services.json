@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "997716913402",
+    "project_id": "transport-public-2a0e6",
+    "storage_bucket": "transport-public-2a0e6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:997716913402:android:c080c9061e2eed7bc06d43",
+        "android_client_info": {
+          "package_name": "com.example.transport_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAMCt-JvN1rvaPwWiTT1VEZyBt44CEcV08"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

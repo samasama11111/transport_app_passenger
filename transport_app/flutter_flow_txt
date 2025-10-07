@@ -1,0 +1,527 @@
+iam app developer ussing flutter, firebase and client want tme to do this app:
+
+👤 1) Passenger Registration & Features
+
+
+
+Registration/Login
+
+
+
+Simple login/sign-up with email, phone, password.
+
+
+
+Save user in Firebase Firestore (for admin management).
+
+
+
+Booking Flow
+
+
+
+Enter pickup point (search, map, or current location).
+
+
+
+Enter destination (search, map).
+
+
+
+Select number of passengers.
+
+
+
+Add special cases: children, luggage, wheelchair, elderly, blind.
+
+
+
+System available suggests drivers/routes (bus, car, van).
+
+
+
+Trip Details
+
+
+
+Show route, fare estimate, driver details (name, rating, car info).
+
+
+
+Choose trip type (individual seat / shared ride).
+
+
+
+Estimated arrival & duration.
+
+
+
+Extra Options
+
+
+
+Passenger can book a seat OR wait for a package delivery (for logistics).
+
+
+
+During Trip
+
+
+
+Real-time tracking of driver's location.
+
+
+
+Option to contact driver (call, in-app chat).
+
+
+
+After Trip
+
+
+
+Trip history (date, driver, route, fare, rating).
+
+
+
+Notifications (booking confirmation, driver arrival, trip updates, promotions).
+
+
+
+Profile & settings (manage account info, privacy, notification settings).
+
+
+
+🔑 Note: No payments/wallet for now, but the structure should allow adding later.
+
+
+
+🚘 2) Driver Registration & Features
+
+
+
+Driver Registration Flow (3 Steps)
+
+
+
+Step 1: Name, email, phone, password.
+
+
+
+Step 2: Vehicle details: type (bus, car, van), brand, color, year.
+
+
+
+If bus/van → extra field: number of seats.
+
+
+
+Upload driver license for admin approval.
+
+
+
+Step 3: Summary page (shows all entered info).
+
+
+
+Submit → data saved to Firestore with status Pending.
+
+
+
+Admin reviews → status changes to Approved/Rejected.
+
+
+
+If approved, driver gets access to Home screen.
+
+
+
+If rejected, driver is blocked from proceeding.
+
+
+
+Driver Features
+
+
+
+Route & Line Management
+
+
+
+Select an existing route/line or create a new one (can manage multiple lines).
+
+
+
+Define pickup & destination (map, search, or GPS).
+
+
+
+Bus Ownership Request Flow
+
+
+
+If a driver needs a bus/van from an owner, he can request it.
+
+
+
+Example: Owner Omar has 4 buses → Driver requests “white bus” for his 8–10 AM route.
+
+
+
+Owner receives notification → Accepts/Rejects.
+
+
+
+Trip Requests
+
+
+
+Receive passenger ride/seat requests in real-time.
+
+
+
+Accept/reject requests.
+
+
+
+Show trip details (pickup, drop-off, passenger count, packages).
+
+
+
+Navigation & Tracking
+
+
+
+Integrated GPS navigation for drivers.
+
+
+
+Passenger track driver movement.
+
+
+
+Trip History
+
+
+
+Completed trips list (with earnings info later).
+
+
+
+Notifications
+
+
+
+New trip requests, cancellations, system alerts.
+
+
+
+🔑 Note: For now, no driver wallet/earnings system (only store data).
+
+
+
+🚌 3) Owner Registration & Features
+
+
+
+This is the bus/van owner role – they supply vehicles to drivers.
+
+
+
+Owner Registration
+
+
+
+Name, email, phone, password.
+
+
+
+Business/Company name (optional).
+
+
+
+Upload ID/Business license (optional for verification).
+
+
+
+Save in Firebase with status Pending → Approved by Admin.
+
+
+
+Owner Features
+
+
+
+Fleet Management
+
+
+
+Add multiple buses/vans (brand, color, year, seat capacity, license plate).
+
+
+
+Manage each vehicle's availability (active/inactive).
+
+
+
+Driver Assignment Requests
+
+
+
+Receive driver requests to use one of their vehicles.
+
+
+
+Owner can accept/reject requests.
+
+
+
+If accepted, the driver can use that vehicle for the scheduled route.
+
+
+
+Vehicle Usage Tracking
+
+
+
+View which driver is using which bus/van.
+
+
+
+View routes where their buses are running.
+
+
+
+Notifications
+
+
+
+Requests from drivers.
+
+
+
+Trip updates involving their vehicles.
+
+
+
+System messages from admin.
+
+
+
+🔑 Note: Later, you could add revenue sharing system (owner earns when bus is used).
+
+in summary:
+
+Refined System (One App, 3 Roles + Firebase Admin)
+
+1) App Registration & Authentication
+
+
+
+When user opens app → choose role:
+
+
+
+Passenger
+
+
+
+Driver
+
+
+
+Owner
+
+
+
+Based on selection → go to the corresponding registration flow.
+
+
+
+All users saved in Firestore with fields:
+
+
+
+Role (passenger/driver/owner).
+
+
+
+Status (pending, approved, rejected, active).
+
+
+
+Personal info.
+
+
+
+Vehicle/fleet info if applicable.
+
+
+
+2) Passenger Features
+
+
+
+Register/Login → Simple form (name, email, phone, password).
+
+
+
+Book Ride / Seat
+
+
+
+Pickup (search/map/current location).
+
+
+
+Destination (search/map).
+
+
+
+Number of passengers.
+
+
+
+Special needs (children, luggage, wheelchair, elderly, blind).
+
+
+
+Choose seat or package delivery.
+
+
+
+Trip Details → route, driver info, estimated arrival/duration.
+
+
+
+During Trip → live driver tracking + contact driver (call/chat).
+
+
+
+After Trip → history (date, driver, route, fare, rating).
+
+
+
+Notifications → confirmations, driver arrivals, trip updates, promos.
+
+
+
+Profile → update info, privacy, notifications.
+
+
+
+🔑 Note: No wallet/payment in this MVP (but structure allows adding later).
+
+
+
+3) Driver Features
+
+
+
+3-step Registration
+
+
+
+Basic info (name, email, phone, password).
+
+
+
+Vehicle info (car/van/bus, brand, color, year, seat capacity if bus/van, upload license).
+
+
+
+Summary screen → submit → status = Pending in Firestore.
+
+
+
+Admin approves/rejects in Firebase.
+
+
+
+Only Approved drivers can access home screen.
+
+
+
+Driver Functions
+
+
+
+Create/select routes (multiple allowed).
+
+
+
+Request a bus/van from an Owner (if driver doesn't own one).
+
+
+
+Owner accepts/rejects.
+
+
+
+Receive passenger requests (seat booking, package delivery).
+
+
+
+Accept/reject trips.
+
+
+
+Use navigation (GPS integrated).
+
+
+
+Trip history.
+
+
+
+Notifications (new requests, system alerts).
+
+
+
+4) Owner Features
+
+
+
+Registration/Login (name, email, phone, password, optional business name).
+
+
+
+Fleet Management → add multiple buses/vans (brand, color, year, seat capacity, license plate).
+
+
+
+Driver Requests → approve/reject drivers requesting vehicles.
+
+
+
+Vehicle Tracking → see which driver is using which bus/van.
+
+
+
+Notifications → driver requests, trip updates, system messages.
+
+
+
+5) Admin (via Firebase for now)
+
+
+
+Approve/reject drivers & owners by changing status in Firestore.
+
+
+
+Manage passengers (edit/delete).
+
+
+
+Monitor trips (in Firestore collections).
+
+
+
+See vehicle ownership + assignments.
+
+
+
+Later → build web dashboard for easy management.
+
+so now just understand what i want then i'll tell you what we'll do 

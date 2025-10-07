@@ -1,0 +1,197 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Allow users to access their own documents only
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      // Allow authenticated drivers to read owner profiles for search
+      allow read: if request.auth != null && resource.data.role == 'owner';
+    }
+    
+    // Allow authenticated users to query users collection for owner search
+    match /users/{document=**} {
+      // Allow authenticated users to query and list users for owner search
+      allow list, read: if request.auth != null;
+    }
+
+    // Allow owners to access their own documents only
+    match /owners/{ownerId} {
+      allow read, write: if request.auth != null && request.auth.uid == ownerId;
+      // Allow authenticated drivers to read owner profiles for search
+      allow read: if request.auth != null;
+      // Allow drivers to query owners for search functionality
+      allow list: if request.auth != null;
+    }
+
+    // Allow drivers to access their own documents only
+    match /drivers/{driverId} {
+      allow read, write: if request.auth != null && request.auth.uid == driverId;
+      // Allow owners to read driver profiles for assignment
+      allow read: if request.auth != null;
+      // Allow owners to update driver profiles for vehicle assignment
+      allow update: if request.auth != null;
+      // Allow querying drivers collection
+      allow list: if request.auth != null;
+    }
+
+    // Allow passengers to access their own documents only
+    match /passengers/{passengerId} {
+      allow read, write: if request.auth != null && request.auth.uid == passengerId;
+    }
+
+    // Vehicles collection - allow owners to manage their vehicles
+    match /vehicles/{vehicleId} {
+      // Allow owners to create, read, update, delete their own vehicles
+      allow create: if request.auth != null && 
+        request.resource.data.ownerId == request.auth.uid;
+      
+      allow read, update, delete: if request.auth != null && 
+        resource.data.ownerId == request.auth.uid;
+      
+      // Allow approved drivers to read vehicles for assignment
+      allow read: if request.auth != null;
+      
+      // Allow vehicle status updates for assignments (owner and assigned driver)
+      allow update: if request.auth != null && (
+        resource.data.ownerId == request.auth.uid ||
+        request.resource.data.assignedDriverId == request.auth.uid
+      );
+      
+      // Allow querying vehicles by ownerId (for owners) and general queries (for drivers)
+      allow list: if request.auth != null;
+    }
+
+    // Vehicle requests collection
+    match /vehicle_requests/{requestId} {
+      // Allow drivers to create requests
+      allow create: if request.auth != null && 
+        request.resource.data.driverId == request.auth.uid;
+      
+      // Allow drivers to read and update their own requests
+      allow read, update: if request.auth != null && 
+        resource.data.driverId == request.auth.uid;
+      
+      // Allow owners to read and update requests for their vehicles
+      allow read, update: if request.auth != null && 
+        resource.data.ownerId == request.auth.uid;
+      
+      // Allow querying requests by driverId or ownerId
+      allow list: if request.auth != null;
+    }
+
+    // Driver routes collection
+    match /routes/{routeId} {
+      // Allow drivers to create, read, update, and delete their own routes
+      allow create: if request.auth != null && 
+        request.resource.data.driverId == request.auth.uid;
+      
+      allow read, update, delete: if request.auth != null && 
+        resource.data.driverId == request.auth.uid;
+      
+      // Allow passengers to read routes for booking
+      allow read: if request.auth != null;
+      
+      // Allow querying routes by driverId and general queries for passengers
+      allow list: if request.auth != null;
+    }
+
+    // Route sessions collection for live tracking
+    match /routeSessions/{sessionId} {
+      // Allow drivers to create, read, update their own sessions
+      allow create: if request.auth != null && 
+        request.resource.data.driverId == request.auth.uid;
+      
+      allow read, update: if request.auth != null && 
+        resource.data.driverId == request.auth.uid;
+      
+      // Allow passengers to read active sessions for live tracking
+      allow read: if request.auth != null;
+      
+      // Allow querying sessions for live tracking
+      allow list: if request.auth != null;
+    }
+
+    // Passenger requests collection for rides
+    match /passengerRequests/{requestId} {
+      // Allow passengers to create requests
+      allow create: if request.auth != null && 
+        request.resource.data.passengerId == request.auth.uid;
+      
+      // Allow passengers to read and update their own requests
+      allow read, update: if request.auth != null && 
+        resource.data.passengerId == request.auth.uid;
+      
+      // Allow drivers to read and update requests for their routes
+      allow read, update: if request.auth != null && 
+        resource.data.driverId == request.auth.uid;
+      
+      // Allow querying requests by passengerId or driverId
+      allow list: if request.auth != null && (
+        request.query.where('passengerId', '==', request.auth.uid) ||
+        request.query.where('driverId', '==', request.auth.uid)
+      );
+    }
+
+    // Cities collection - allow all authenticated users to read cities
+    match /cities/{cityId} {
+      allow read: if request.auth != null;
+      allow list: if request.auth != null;
+    }
+
+    // Bookings collection - allow passengers and drivers to manage their bookings
+    match /bookings/{bookingId} {
+      // Allow passengers to create bookings for themselves
+      allow create: if request.auth != null && 
+        request.resource.data.passengerId == request.auth.uid;
+      
+      // Allow passengers to read and update their own bookings
+      allow read, update: if request.auth != null && 
+        resource.data.passengerId == request.auth.uid;
+      
+      // Allow drivers to read and update bookings for their routes
+      allow read, update: if request.auth != null && 
+        resource.data.driverId == request.auth.uid;
+      
+      // Allow querying bookings
+      allow list: if request.auth != null;
+    }
+
+    // Notifications collection for in-app notifications
+    match /notifications/{notificationId} {
+      // Allow users to read their own notifications
+      allow read: if request.auth != null && 
+        resource.data.recipientId == request.auth.uid;
+      
+      // Allow users to create notifications for others
+      allow create: if request.auth != null && 
+        request.resource.data.senderId == request.auth.uid;
+      
+      // Allow users to update their own notifications (mark as read)
+      allow update: if request.auth != null && 
+        resource.data.recipientId == request.auth.uid;
+      
+      // Allow querying notifications by recipientId
+      allow list: if request.auth != null;
+    }
+
+    // Legacy requests collection (for backward compatibility)
+    match /requests/{requestId} {
+      // Allow drivers to create requests
+      allow create: if request.auth != null && 
+        request.resource.data.driverId == request.auth.uid;
+      
+      // Allow drivers to read and update their own requests
+      allow read, update: if request.auth != null && 
+        resource.data.driverId == request.auth.uid;
+      
+      // Allow owners to read and update requests
+      allow read, update: if request.auth != null && 
+        resource.data.ownerId == request.auth.uid;
+      
+      // Allow querying requests by driverId or ownerId
+      allow list: if request.auth != null;
+    }
+  }
+}
